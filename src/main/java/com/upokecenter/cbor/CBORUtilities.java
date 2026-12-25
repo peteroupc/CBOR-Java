@@ -1501,7 +1501,7 @@ private CBORUtilities() {
     }
 
     public static int DoubleCompare(long a, long b) {
-      // Treats negative zero as positive zero
+      // Treats negative zero as positive zero: RFC 8949, section 5.6.1
 if (a == (1L << 63)) {
   a = 0L;
 }
