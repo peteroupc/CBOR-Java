@@ -11378,6 +11378,116 @@ try { if (ms != null) { ms.close(); } } catch (java.io.IOException ex) {}
     }
 
     @Test(timeout = 10001)
+    public void TestNegativeZeroDuplicateKeys() {
+      // https://github.com/peteroupc/CBOR/issues/87
+      CBOREncodeOptions options = new CBOREncodeOptions("allowduplicatekeys=0");
+      byte[] bytes = new byte[] {
+        (byte)0xa2, (byte)0xf9, 0x00, 0x00, 0x01, (byte)0xf9, (byte)0x80,
+        0x00, 0x02
+       };
+      try {
+ CBORObject.DecodeFromBytes(bytes, options);
+ Assert.fail("Should have failed");
+} catch (CBORException ex) {
+// NOTE: Intentionally empty
+} catch (Exception ex) {
+ Assert.fail(ex.toString());
+ throw new IllegalStateException("", ex);
+}
+      bytes = new byte[] {
+        (byte)0xa2, (byte)0xf9, 0x00, 0x00, 0x01, (byte)0xf9, 0x00, 0x00,
+        0x02
+       };
+      try {
+ CBORObject.DecodeFromBytes(bytes, options);
+ Assert.fail("Should have failed");
+} catch (CBORException ex) {
+// NOTE: Intentionally empty
+} catch (Exception ex) {
+ Assert.fail(ex.toString());
+ throw new IllegalStateException("", ex);
+}
+      bytes = new byte[] {
+        (byte)0xa2, (byte)0xfa, 0, 0, 0x00, 0x00, 0x01, (byte)0xfa, (byte)0x80,
+        0, 0, 0x00, 0x02
+       };
+      try {
+ CBORObject.DecodeFromBytes(bytes, options);
+ Assert.fail("Should have failed");
+} catch (CBORException ex) {
+// NOTE: Intentionally empty
+} catch (Exception ex) {
+ Assert.fail(ex.toString());
+ throw new IllegalStateException("", ex);
+}
+      bytes = new byte[] {
+        (byte)0xa2, (byte)0xfa, 0, 0, 0x00, 0x00, 0x01, (byte)0xfa, (byte)0x80,
+        0, 0, 0x00, 0x02
+       };
+      try {
+ CBORObject.DecodeFromBytes(bytes, options);
+ Assert.fail("Should have failed");
+} catch (CBORException ex) {
+// NOTE: Intentionally empty
+} catch (Exception ex) {
+ Assert.fail(ex.toString());
+ throw new IllegalStateException("", ex);
+}
+      bytes = new byte[] {
+        (byte)0xa2, (byte)0xfb, 0, 0, 0, 0, 0, 0, 0x00, 0x00, 0x01,
+        (byte)0xfb, (byte)0x80, 0, 0, 0, 0, 0, 0, 0x00, 0x02,
+       };
+      try {
+ CBORObject.DecodeFromBytes(bytes, options);
+ Assert.fail("Should have failed");
+} catch (CBORException ex) {
+// NOTE: Intentionally empty
+} catch (Exception ex) {
+ Assert.fail(ex.toString());
+ throw new IllegalStateException("", ex);
+}
+      bytes = new byte[] {
+        (byte)0xa2, (byte)0xfb, 0, 0, 0, 0, 0, 0, 0x00, 0x00, 0x01,
+        (byte)0xfb, 0x00, 0, 0, 0, 0, 0, 0, 0x00, 0x02,
+       };
+      try {
+ CBORObject.DecodeFromBytes(bytes, options);
+ Assert.fail("Should have failed");
+} catch (CBORException ex) {
+// NOTE: Intentionally empty
+} catch (Exception ex) {
+ Assert.fail(ex.toString());
+ throw new IllegalStateException("", ex);
+}
+      bytes = new byte[] {
+        (byte)0xa2, (byte)0xf9, 0x00, 0x00, 0x01, (byte)0xfa, (byte)0x80, 0, 0,
+        0x00, 0x02
+       };
+      try {
+ CBORObject.DecodeFromBytes(bytes, options);
+ Assert.fail("Should have failed");
+} catch (CBORException ex) {
+// NOTE: Intentionally empty
+} catch (Exception ex) {
+ Assert.fail(ex.toString());
+ throw new IllegalStateException("", ex);
+}
+      bytes = new byte[] {
+        (byte)0xa2, (byte)0xf9, 0x00, 0x00, 0x01, (byte)0xfb, (byte)0x80, 0, 0,
+        0, 0, 0, 0, 0x00, 0x02,
+       };
+      try {
+ CBORObject.DecodeFromBytes(bytes, options);
+ Assert.fail("Should have failed");
+} catch (CBORException ex) {
+// NOTE: Intentionally empty
+} catch (Exception ex) {
+ Assert.fail(ex.toString());
+ throw new IllegalStateException("", ex);
+}
+    }
+
+    @Test(timeout = 10001)
     public void TestRoundTripRegressions() {
       {
         CBOREncodeOptions options = new CBOREncodeOptions("allowduplicatekeys=1;keepkeyorder=1");
